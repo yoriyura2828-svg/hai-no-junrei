@@ -1,0 +1,12 @@
+{
+  "name": "hai-no-junrei",
+  "version": "1.0.0",
+  "private": true,
+  "description": "灰の巡礼：ブラウザで動くカードゲーム",
+  "scripts": {
+    "check": "node tools/check.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

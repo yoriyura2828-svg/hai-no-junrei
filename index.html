@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>灰の巡礼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- 起動ガード：他のどのファイルより先に動き、後続のエラーを main.js が拾えるようにする。URLに ?debug=1 を付けると、データ診断の結果が画面にも出る -->
+  <script>
+    window.__DEBUG = new URLSearchParams(location.search).has('debug');
+    window.__errors = [];
+    window.addEventListener('error', function (e) {
+      window.__errors.push((e.message || 'error') + (e.lineno ? '（行' + e.lineno + '）' : ''));
+    });
+  </script>
+
+  <!-- ?v=__VERSION__ は、公開するとき（GitHub Actions）に自動でコミット番号へ置き換わる。手で触らなくてよい。
+       ブラウザが古いファイルを使い続けるのを防ぐための目印。 -->
+  <link rel="stylesheet" href="css/style.css?v=__VERSION__">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 読み込み順がここで決まる。依存の向き：util → data → glossary → rules → engine → fx → ui → main -->
+  <!-- 共通関数・定数 -->
+  <script src="js/util.js?v=__VERSION__"></script>
+
+  <!-- データ（glossary は util の定数を、data_cards は自分自身だけを使う。data_relics は効果の関数を持つが、呼ばれるのは戦闘中。data_deep は data_world の E・GL を使う） -->
+  <script src="js/data_cards.js?v=__VERSION__"></script>
+  <script src="js/data_world.js?v=__VERSION__"></script>
+  <script src="js/data_relics.js?v=__VERSION__"></script>
+  <script src="js/data_deep.js?v=__VERSION__"></script>
+  <script src="js/glossary.js?v=__VERSION__"></script>
+
+  <!-- ゲーム処理 -->
+  <script src="js/rules.js?v=__VERSION__"></script>
+  <script src="js/engine.js?v=__VERSION__"></script>
+  <script src="js/fx.js?v=__VERSION__"></script>
+
+  <!-- 画面 -->
+  <script src="js/ui.js?v=__VERSION__"></script>
+
+  <!-- 起動（必ず最後） -->
+  <script src="js/main.js?v=__VERSION__"></script>
+</body>
+</html>
