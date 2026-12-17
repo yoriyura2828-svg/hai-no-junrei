@@ -50,7 +50,7 @@ function gain(){const a=Object.keys(RL).filter(k=>!H(k)&&!RL[k].ev&&!RL[k].dp&&!
  let r=Math.random()*w.reduce((x,y)=>x+y,0),i=0;while(i<a.length-1&&r>=w[i]){r-=w[i];i++}
  return give(a[i])}
 
-function startBattle(id,t){const d=E[id],L=G.i>=8&&!G.deep&&(t=='b'||t=='e')&&!d.ns?1:0,M=t=='m'?1:0,hp=Math.round((L||M?d.hp*1.3:d.hp)*rmul('bossHp',t));
+function startBattle(id,t){if(G.deep&&t=='e')(G.dEl=G.dEl||[]).push(id);const d=E[id],L=G.i>=8&&!G.deep&&(t=='b'||t=='e')&&!d.ns?1:0,M=t=='m'?1:0,hp=Math.round((L||M?d.hp*1.3:d.hp)*rmul('bossHp',t));
  B={tier:t,e:{...d,hp,max:hp,blk:0,vuln:0,str:(L?2:M?1:0),poi:0,i:0},draw:shuf([...G.deck,...rcat('deckAdd')]),hand:[],disc:[],ex:[],en:3,blk:0,str:0,vuln:0,over:0,pe:0,pp:0,hv:[],bq:0,pw:{},nx:[]};
  log=d.in||'戦いが始まる。';for(let i=0;i<(d.dz||0);i++)B.disc.push('daze');rhook('battleStart');view='battle';enemyRefresh(B.e);startTurn(1)}
 function startTurn(f){B.tn=(B.tn||0)+1;B.td=0;B.exs=B.ex.length;B.pc=0;B.pl=[];B.hf=0;B.blk=Math.floor(B.blk*cr());B.bnt=0;if(B.jq){B.blk+=2*B.jq;B.jq=0}B.th=0;rhook('turnStart',f);
@@ -160,7 +160,7 @@ function proceed(b){if(!B||B!==b||view!='battle')return;G.hp=Math.max(1,Math.min
 function lose(){B.over=1;view=G.deep?'dlose':'lose';render()}
 // ── 灰の底（裏面）の進行。データは data_deep。状態：G.deep=降りた／G.di=灰の階（0〜6）／G.fell=灰の底で力尽きた ──
 // 階の道を作る。p（敵プール）は、同じ階で重複なしに引く。
-function deepOpts(di){const used=[];return DEEP_MAP[di].n.map(n=>{const o={t:n.t};if(n.g)o.g=n.g;if(n.id)o.id=n.id;else if(n.p){const a=DEEP_POOL[n.p].filter(k=>!used.includes(k));o.id=a[rnd(a.length)];used.push(o.id)}return o})}
+function deepOpts(di){const used=[],done=G.dEl||[];return DEEP_MAP[di].n.map(n=>{const o={t:n.t};if(n.g)o.g=n.g;if(n.id)o.id=n.id;else if(n.p){const a=DEEP_POOL[n.p].filter(k=>!used.includes(k)&&!done.includes(k));o.id=a[rnd(a.length)];used.push(o.id)}return o})}
 // 「灰に身を沈める」：HPを最大の半分まで回復（すでに超えていれば据え置き）して、入口の画面へ。
 function descend(){G.deep=1;G.di=0;G.hp=Math.max(G.hp,Math.ceil(G.max/2));G.gm='';
  // 証文・手記などは、裏用のレリックに変わる（RL の from で結ぶ）
