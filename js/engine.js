@@ -155,7 +155,7 @@ function win(){if(B.won)return;B.won=1;B.over=1;const e=B.e,now=Date.now(),
  pre=Math.max(600,qEnd-now+250);
  log=`${e.n}は倒れた。`;setTimeout(()=>proceed(B),pre);render()}
 function proceed(b){if(!B||B!==b||view!='battle')return;G.hp=Math.max(1,Math.min(G.max,G.hp+winHeal()));
- if(B.tier=='k'){view='win'}
+ if(B.tier=='k'){if(G.deep)markDeepClear(G.origin);view='win'}
  else{msg=B.tier=='e'||B.tier=='m'?(G.deep?gainDeep():gain()):'';R=rewards();view='reward'}render()}
 function lose(){B.over=1;view=G.deep?'dlose':'lose';render()}
 // ── 灰の底（裏面）の進行。データは data_deep。状態：G.deep=降りた／G.di=灰の階（0〜6）／G.fell=灰の底で力尽きた ──

@@ -26,13 +26,13 @@ function render(){let h='';if(infoView!==view){info='';gl=0;glAll=0;_sheet='';in
  if(view=='title')h=`<h1>灰の巡礼</h1><p class="sub c">黒き王の塔は、いまも灰を降らせている。<br>道を選び、カードを研ぎ、十五の階を登れ。</p>
  <p class="sub c" style="font-size:.85rem">カードをタップして使用。エナジーは毎ターン3。敵の頭上の予告を読んで、攻めと守りを選ぶ。</p>
  <div class="row"><button class="btn red" onclick="newGame()">巡礼をはじめる</button></div>`;
- else if(view=='origin')h=`<h2>何者として塔に登る？</h2><div class="row" style="align-items:stretch">${Object.keys(ORG).map(k=>`<button class="node" onclick="newGame('${k}')"><b>${ORG[k].g}</b><span style="color:var(--bone);font-weight:600">${ORG[k].n}</span><span>${ORG[k].d}</span></button>`).join('')}</div><div class="row"><button class="btn" data-tip="gl" onclick="togGl()">？</button></div>${infoHTML()}`;
+ else if(view=='origin')h=`<h2>何者として塔に登る？</h2><div class="row" style="align-items:stretch">${Object.keys(ORG).map(k=>`<button class="node" onclick="newGame('${k}')"><b>${ORG[k].g}</b><span style="color:var(--bone);font-weight:600">${ORG[k].n}${deepCleared()[k]?` <small style="color:${ORG[k].mk.c}" title="${ORG[k].mk.n}（灰の底を踏破）">${ORG[k].mk.s}</small>`:''}</span><span>${ORG[k].d}</span></button>`).join('')}</div><div class="row"><button class="btn" data-tip="gl" onclick="togGl()">？</button></div>${infoHTML()}`;
  else if(view=='map')h=hud()+`<h2>${G.deep?DEEP_T[G.di]:G.i==14?'玉座の間':G.i==7?'鐘の鳴る聖堂':'道が分かれている'}</h2><div class="row">${G.opt.map((n,k)=>`<button class="node ${n.t}" onclick="go(${k})"><b>${n.g||GL[n.t]}</b><span>${n.id?E[n.id].n:LB[n.t]}</span></button>`).join('')}</div>`;
  else if(view=='battle'){const e=B.e,m=e.mv[e.i%e.mv.length],ib=m.tr?'変':({a:'攻',b:'防',s:'強',v:'呪',c:'穢',w:'溜',z:'隙',k:'吸',u:'衰',r:'巻'}[m.t]||'？');
   const it=m.t=='a'?`${atk(e,m)}${m.h?' × '+m.h:''}${m.pv?' ＋ 脆弱'+m.pv:''}${m.big&&e.p2?'　＜完全に防ぐと、もつれが全て解ける＞':''}`:m.t=='b'?`ブロック ${m.v}`:m.t=='s'?`筋力 +${m.v}`:m.t=='c'?`灰の呪い ×${m.v}`:m.t=='k'?`HP ${m.v}回復 ＋ 衰弱 ${m.w}`:m.t=='w'?(m.x||'動かない'):m.t=='z'?'隙だらけ':m.t=='u'?`衰弱 ${m.v}`:m.t=='r'?`巻き戻し（HP ${rwHeal(e,m,0)}回復／最大${m.cap}）`:`脆弱 ${m.v}`;
   const tg=[['blk',e.blk&&`ブロック ${e.blk}`],['vuln',e.vuln&&`脆弱 ${e.vuln}`],['weak',e.weak&&`衰弱 ${e.weak}`],
    ['poi',e.poi&&`毒 ${e.poi}${e.poi>=POI_MAX?'（上限）':''}${e.pdc>1?`（毎ターン-${e.pdc}）`:''}`],
-   ['react',e.pr>0&&e.pb>0&&`ターン終了時に反応：${autoRx()}ダメージ`],['tangle',e.tw>0&&`時間もつれ ${e.tw}（実質HP ${Math.max(0,e.hp-e.tw)}）`],['str',e.str&&`筋力 ${e.str}`]]
+   ['react',e.pr>0&&e.pb>0&&`ターン終了時に反応：${autoRx()}ダメージ`],['tangle',e.tw>0&&`時間もつれ ${e.tw}（実質HP ${Math.max(0,e.hp-e.tw)}）`],['tangle',e.tw>0&&`解放：${tangleIn(e)==1?'今ターン終了時':'あと'+tangleIn(e)+'ターン'}に半分（${Math.ceil(e.tw/2)}）`],['daze',e.dz>0&&(B.eyeOff?'観測 解除中（このターン）':`錯乱 ${B.dzn||0}/${dzNeed()}`)],['str',e.str&&`筋力 ${e.str}`]]
    .filter(x=>x[1]).map(([k,t])=>statSpan(k,t)).join('');
   const mt=[['vuln',B.vuln&&`脆弱 ${B.vuln}`],['weak',B.weak&&`衰弱 ${B.weak}`],['str',B.str&&`筋力 ${B.str}`]]
    .filter(x=>x[1]).map(([k,t])=>statSpan(k,t,1)).join(' ／ ');
@@ -73,7 +73,9 @@ const PILE_N={draw:'山札',disc:'捨て札',ex:'消滅',deck:'デッキ'};
 //   ・ツールチップ：STAT_G で用語集のIDに変換する（ブロックのように用語集に無いものは付けない）
 //   ・ターン終了時の光る演出：fx.html の TKIND.stat と同じキーで一致を取る（own=1 は自分側の表示なので演出なし）
 // 新しい状態を表示するとき：render() の配列に ['キー', '文言'] を足し、用語集があれば STAT_G にも1行足す。
-const STAT_G={vuln:'vuln',weak:'weak',poi:'poi',str:'str',react:'rx',tangle:'tangle'};
+const STAT_G={vuln:'vuln',weak:'weak',poi:'poi',str:'str',react:'rx',tangle:'tangle',daze:'daze'};
+// 時間もつれの次の自然解放までのターン数（今ターンを含む）。解放は、敵の行動数 e.i が3の倍数になったターンの終わり（rules の tangle.onTurnEnd）。変貌の手番（e.pend）のあいだは行動数が数え直されるので4
+const tangleIn=e=>e.pend?4:3-e.i%3;
 function statSpan(key,txt,own){const g=STAT_G[key],tip=g?` data-tip="g:${g}" onclick="showInfo('g:${g}')"`:'';
  return own?`<span${tip}>${txt}</span>`:`<span class="${tkC(k=>k.stat===key)}" ${tkS(k=>k.stat===key)}${tip}>${txt}</span>`}
 function pileHTML(k){
