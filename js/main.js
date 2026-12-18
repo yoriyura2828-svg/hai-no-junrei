@@ -53,6 +53,8 @@
     Object.keys(ORG).forEach(function(o){
       (ORG[o].th||[]).forEach(function(t){ if(!has(THEME,t)) add('ORG.' + o + '.th の未知のテーマ: ' + t); });
       (ORG[o].deck||[]).forEach(function(k){ if(!has(C,k)) add('ORG.' + o + ' の初期デッキに存在しないカード: ' + k); });
+      ['n','g','d','e'].forEach(function(f){ if(!ORG[o][f]) add('ORG.' + o + ' に ' + f + ' が無い'); });
+      if(!ORG[o].mk || !ORG[o].mk.s || !ORG[o].mk.n || !ORG[o].mk.c) add('ORG.' + o + ' の mk（踏破の印）が不完全');
     });
     Object.keys(RL).forEach(function(r){ if(RL[r].th && !has(THEME,RL[r].th)) add('RL.' + r + '.th の未知のテーマ: ' + RL[r].th); });
 

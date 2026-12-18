@@ -32,11 +32,11 @@ const ED={king:'塔の鐘が止み、灰の雨が上がる。王は、ようや�
 const EE=['knight','giant','warden','beast'];
 const EL={king:['count','blackguard'],dragon:['dragonman','priestess'],moon:['mirror','familiar']};
 const ORG={
-soldier:{n:'灰の都の兵士',g:'兵',d:'連撃・筋力と、捨て身。血を払って力に変える。',th:['mul','self'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'twin','blood'],e:'兵士は剣を下ろし、灰の都の方角へ一礼した。'},mk:{s:'◆',c:'#e0763a',n:'折れ刃の印'},
-apothecary:{n:'疫病の薬師',g:'薬',d:'呪毒（毒と衰弱）と、反応（薬品を貯めて起爆する）。',th:['poi','rea'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'brew','miasma'],e:'薬師は小瓶の最後の一滴を、灰の降る地に垂らした。'},mk:{s:'●',c:'#8fd17a',n:'空き瓶の印'},
-gravekeeper:{n:'墓守',g:'墓',d:'守りと、灰（消滅）。固めて耐え、燃え尽きた札を力にする。',th:['blk','ash'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'oath','embers'],e:'墓守は、名もない死者たちの墓標を、静かに立て直した。'},mk:{s:'■',c:'#a9c4de',n:'無銘の墓標の印'},
-apprentice:{n:'魔女の弟子',g:'弟',d:'望月（待って満ちる）と、弦月（引き絞って連射する）。',th:['ret','wane'],deck:[...Array(3).fill('strike'),...Array(4).fill('guard'),'lumen','sliver','vigil'],e:'弟子は師の杖を握りしめ、昇りはじめた月を見上げた。'},mk:{s:'◐',c:'#b79adf',n:'欠け月の印'},
-pilgrim:{n:'灰の罪人',g:'罪',d:'罪業（使用不可を自分で混ぜて数える）と、贖い（消滅させて力に変える）。',th:['karma','atone'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'imprint','redeem'],e:'罪人は背負い籠を下ろし、積もった灰の上に、そっと膝をついた。'},mk:{s:'▲',c:'#e6c36a',n:'灰の足跡の印'}
+soldier:{n:'灰の都の兵士',g:'兵',d:'連撃・筋力と、捨て身。血を払って力に変える。',th:['mul','self'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'twin','blood'],e:'兵士は剣を下ろし、灰の都の方角へ一礼した。',mk:{s:'◆',c:'#e0763a',n:'折れ刃の印'}},
+apothecary:{n:'疫病の薬師',g:'薬',d:'呪毒（毒と衰弱）と、反応（薬品を貯めて起爆する）。',th:['poi','rea'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'brew','miasma'],e:'薬師は小瓶の最後の一滴を、灰の降る地に垂らした。',mk:{s:'●',c:'#8fd17a',n:'空き瓶の印'}},
+gravekeeper:{n:'墓守',g:'墓',d:'守りと、灰（消滅）。固めて耐え、燃え尽きた札を力にする。',th:['blk','ash'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'oath','embers'],e:'墓守は、名もない死者たちの墓標を、静かに立て直した。',mk:{s:'■',c:'#a9c4de',n:'無銘の墓標の印'}},
+apprentice:{n:'魔女の弟子',g:'弟',d:'望月（待って満ちる）と、弦月（引き絞って連射する）。',th:['ret','wane'],deck:[...Array(3).fill('strike'),...Array(4).fill('guard'),'lumen','sliver','vigil'],e:'弟子は師の杖を握りしめ、昇りはじめた月を見上げた。',mk:{s:'◐',c:'#b79adf',n:'欠け月の印'}},
+pilgrim:{n:'灰の罪人',g:'罪',d:'罪業（使用不可を自分で混ぜて数える）と、贖い（消滅させて力に変える）。',th:['karma','atone'],deck:[...Array(4).fill('strike'),...Array(4).fill('guard'),'imprint','redeem'],e:'罪人は背負い籠を下ろし、積もった灰の上に、そっと膝をついた。',mk:{s:'▲',c:'#e6c36a',n:'灰の足跡の印'}}
 };
 const GL={b:'戦',e:'精',f:'篝',r:'宝',q:'事',k:'王',m:'将'},LB={f:'篝火',r:'宝箱',q:'出来事',k:'黒き王',m:'中ボス'};
 const EV=[
